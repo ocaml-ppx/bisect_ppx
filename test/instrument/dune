@@ -1,3 +1,12 @@
 (cram
- (deps test.sh)
- (alias compatible))
+ (applies_to * \ value)
+ (deps
+  test.sh
+  (package bisect_ppx)))
+
+(cram
+ (applies_to value)
+ (enabled_if (>= %{ocaml_version} 5.2))
+ (deps
+  test.sh
+  (package bisect_ppx)))

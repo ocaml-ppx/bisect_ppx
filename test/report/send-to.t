@@ -6,11 +6,12 @@
   > EOF
   $ dune exec ./test.exe --instrument-with bisect_ppx
 
-  $ git init --quiet
+  $ git init --quiet -b master
   $ export GIT_COMMITTER_NAME=C
   $ export GIT_COMMITTER_EMAIL=d
   $ export GIT_COMMITTER_DATE='Jan 1 00:00:00 2020 +0000'
   $ git commit --allow-empty --author 'A <b>' -m Foo --date 'Jan 1 00:00:00 2020 +0000' --quiet
+  $ export NO_COLOR=1
 
 
 From Travis to Coveralls.

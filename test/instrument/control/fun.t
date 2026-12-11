@@ -26,9 +26,10 @@ Preservation of optional labeled arguments.
   > let _ = (fun ?l:_ -> ()) [@ocaml.warning "-16"]
   > EOF
   let _ =
-   fun [@ocaml.warning "-16"] ?l:_ ->
+   (fun ?l:_ ->
     ___bisect_visit___ 0;
-    ()
+    ())
+    [@ocaml.warning "-16"]
 
 
 Preservation of default values. Instrumentation of entry into default values.
@@ -54,9 +55,10 @@ Recursive instrumentation of main subexpression. Instrumentation suppressed on
   > let _ = fun () -> fun () -> ()
   > EOF
   let _ =
-   fun () () ->
-    ___bisect_visit___ 0;
-    ()
+   fun () ->
+    fun () ->
+     ___bisect_visit___ 0;
+     ()
 
 
 Instrumentation placed correctly if immediate child is a "return type"

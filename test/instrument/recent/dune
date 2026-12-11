@@ -1,2 +1,12 @@
 (cram
- (deps ../test.sh))
+ (applies_to * \ exclusions error)
+ (deps
+  ../test.sh
+  (package bisect_ppx)))
+
+(cram
+ (applies_to exclusions error)
+ (enabled_if (>= %{ocaml_version} 5.2))
+ (deps
+  ../test.sh
+  (package bisect_ppx)))
